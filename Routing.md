@@ -24,7 +24,7 @@ The router allows you to register routes that respond to any HTTP verb:
 Route::get($uri, $callback);
 Route::post($uri, $callback);
 Route::put($uri, $callback);
-Route::patch($uri, $callback);
+Route::delete($uri, $callback);
 ```
 
 you may even register a route that responds to all HTTP verbs using the any method:
