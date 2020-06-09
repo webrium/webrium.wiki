@@ -1,2 +1,2 @@
  * [Routing](routing)
- * [Routing](Controllers)
+ * [Controllers](Controllers)
