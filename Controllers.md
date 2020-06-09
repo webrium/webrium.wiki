@@ -42,7 +42,7 @@ class UserController
   }
 
   // The second runs
-  function start() {
+  function __init() {
     // ..
   }
 
@@ -54,7 +54,7 @@ class UserController
   }
 
  // It runs at the end
- function end() {
+ function __end() {
     // ..
   }
 
