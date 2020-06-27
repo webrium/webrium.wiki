@@ -18,6 +18,9 @@ echo Url::current();
 
 // Get the current URL including the query string...
 echo url::full();
+
+// Get the current domain name
+echo Url::domain();
 ```
 
 ```PHP
