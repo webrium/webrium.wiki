@@ -19,3 +19,9 @@ echo Url::current();
 // Get the current URL including the query string...
 echo url::full();
 ```
+
+```PHP
+use webrium\core\Url;
+
+echo Url::current();
+```
