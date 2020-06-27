@@ -1,0 +1,21 @@
+## Generating Basic URLs
+
+The url helper may be used to generate arbitrary URLs for your application. The generated URL will automatically use the scheme (HTTP or HTTPS) and host from the current request:
+
+```PHP
+echo url("/posts/$title");
+
+// https://example.com/posts/hello-world
+```
+
+Accessing The Current URL
+
+If no path is provided to the url helper, a webrium\core\Url instance is returned, allowing you to access information about the current URL:
+
+```PHP
+// Get the current URL without the query string...
+echo Url::current();
+
+// Get the current URL including the query string...
+echo url::full();
+```
