@@ -17,7 +17,7 @@ If no path is provided to the url helper, a webrium\core\Url instance is returne
 echo Url::current();
 
 // Get the current URL including the query string...
-echo url::full();
+echo Url::full();
 
 // Get the current domain name
 echo Url::domain();
