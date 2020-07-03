@@ -26,9 +26,9 @@ Hello, {!! $name !!}.
 You may construct if statements using the @if, @elseif, @else, and @endif directives. These directives function identically to their PHP counterparts:
 
 ```PHP
-@if (count($records) === 1)
+@if(count($records) === 1)
     I have one record!
-@elseif (count($records) > 1)
+@else if(count($records) > 1)
     I have multiple records!
 @else
     I don't have any records!
@@ -40,11 +40,11 @@ You may construct if statements using the @if, @elseif, @else, and @endif direct
 In addition to conditional statements, Blade provides simple directives for working with PHP's loop structures. Again, each of these directives functions identically to their PHP counterparts:
 
 ```PHP
-@for ($i = 0; $i < 10; $i++)
+@for($i = 0; $i < 10; $i++)
     The current value is {{ $i }}
 @endfor
 
-@foreach ($users as $user)
+@foreach($users as $user)
     <p>This is user {{ $user->id }}</p>
 @endforeach
 ```
