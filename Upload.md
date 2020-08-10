@@ -176,3 +176,14 @@ echo $file->getType();
 
 // output : image/jpeg
 ```
+
+***
+
+* getExt()
+> Get file extension
+
+```php
+echo $file->getExt();
+
+// output : jpg
+```
