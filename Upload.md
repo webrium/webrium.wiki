@@ -169,7 +169,7 @@ echo $file->getSize();
 ***
 
 * getType()
-> Get file size
+> Get file type
 
 ```php
 echo $file->getType();
