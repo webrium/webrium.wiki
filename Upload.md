@@ -24,3 +24,62 @@ class uploadController{
 
 }
 ```
+
+
+### Methods
+* toStorage(path[optional])
+
+> Save the file in the storage path
+
+```php
+$file->toStorage('profile/image')->save(); 
+// save in prj/app/storage/app/profile/image/user.png
+
+// or
+
+$file->toStorage()->save(); 
+// save in prj/app/storage/app/user.png
+
+```
+
+***
+
+
+* path(yourPath)
+
+> You can save the file in the desired path
+
+```php
+$file->path(__DIR__.'/')->save();
+```
+
+***
+
+* rename(new_name)
+
+> Rename the file
+
+```php
+$file
+->toStorage()
+->rename('NewFileName')
+->save();
+
+// prj/app/storage/app/NewFileName.png
+```
+
+
+***
+
+* randomName()
+> Create a random name for the file
+
+```php
+$file
+->toStorage()
+->randomName()
+->save();
+
+// prj/app/storage/app/f_17272_91363_1597048371.jpg
+```
+***
