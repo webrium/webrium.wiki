@@ -18,6 +18,18 @@ class uploadController{
 
       // save file in to the storage directory
       $file->toStorage()->save();
+
+      if($upload->status()==true){
+          // Upload Is Done :)
+	  return['upload'=>true,'name'=>$upload->getFileName()];
+       }
+       else{
+          // Upload Is Failed :(
+	  $errors=$upload->getErrors();
+	  return['upload'=>false,'errors'=>$errors];
+	}
+
+
    }
 
   }
