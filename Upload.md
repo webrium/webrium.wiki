@@ -27,6 +27,18 @@ class uploadController{
 
 
 ### Methods
+
+* exsist()
+> Check for file availability
+
+```php
+if($file->exsist()){
+  // ...
+}
+```
+
+***
+
 * toStorage(path[optional])
 
 > Save the file in the storage path
@@ -83,3 +95,16 @@ $file
 // prj/app/storage/app/f_17272_91363_1597048371.jpg
 ```
 ***
+
+* status()
+> Restores file upload status.
+If the file is uploaded correctly return true else return false
+
+```php
+ if( $file->status() ){
+   echo 'success';
+ }
+ else{
+   echo 'error';
+ }
+```
