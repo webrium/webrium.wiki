@@ -108,3 +108,37 @@ If the file is uploaded correctly return true else return false
    echo 'error';
  }
 ```
+
+
+***
+
+* getFileName()
+> Get the name of the uploaded file
+
+```php
+echo $file->getFileName();
+
+// output : user.png
+```
+
+***
+
+* getPath()
+> Get saved file path
+
+```php
+echo $file->getPath();
+
+// output : prj/app/storage/app/
+```
+
+***
+
+* getFullPath()
+> Get saved file path and file name
+
+```php
+echo $file->getFullPath();
+
+// output : prj/app/storage/app/user.png
+```
