@@ -154,3 +154,25 @@ echo $file->getFullPath();
 
 // output : prj/app/storage/app/user.png
 ```
+
+***
+
+* getSize()
+> Get file size
+
+```php
+echo $file->getSize();
+
+// output : 5320342 
+```
+
+***
+
+* getType()
+> Get file size
+
+```php
+echo $file->getType();
+
+// output : image/jpeg
+```
