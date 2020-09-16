@@ -56,7 +56,7 @@ In some situations, it's useful to embed PHP code into your views. You can use t
 ```PHP
 @php
 //
-@endphp
+@end
 ```
 
 ## URL
