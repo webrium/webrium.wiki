@@ -15,6 +15,8 @@ If no path is provided to the url helper, a webrium\core\Url instance is returne
 ```PHP
 // Get the current URL without the query string...
 echo Url::current();
+// or
+echo current_url();
 
 // Get the current URL including the query string...
 echo Url::full();
