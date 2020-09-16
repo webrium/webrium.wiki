@@ -22,7 +22,7 @@ class indexController
 You can define a route to this controller action like so:
 
 ```php
-Route::get('hello', 'controllers@indexController->helloWorld');
+Route::get('hello', 'indexController->helloWorld');
 ```
 
 Now, when a request matches the specified route URI, the helloWorld method on the indexController class will be executed.
