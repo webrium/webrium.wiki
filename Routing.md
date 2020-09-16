@@ -13,7 +13,7 @@ All Webrium routes are defined in your route files, which are located in the rou
 For most applications, you will begin by defining routes in your routes/web.php file. The routes defined in routes/web.php may be accessed by entering the defined route's URL in your browser. For example, you may access the following route by navigating to http://your-app.test/user in your browser:
 
 ```php
-Route::get('user', 'controllers@UserController->index');
+Route::get('user', 'UserController->index');
 ```
 
 #### Available Router Methods
