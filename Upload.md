@@ -153,7 +153,52 @@ echo $file->extension();
 > Limit the size of incoming files
 
 ```php
-...
 ->maxSize(1024) // 1 MB = 1024 KB
 ->save();
+```
+
+***
+
+* allowExtensions(array[strings])
+
+Upload limit by file extension
+
+```php
+->allowExtensions(['png','jpg','jpeg'])
+->save();
+```
+***
+
+* allowType(array[strings])
+
+Upload limit by file type
+
+```php
+->allowExtensions(['image/jpeg'])
+->save();
+```
+
+*** 
+You can write warning custom messages
+like this
+
+```
+$image = new Upload('image');
+
+$path = public_path('images');
+$image->path($path);
+
+$image->maxSize(1024,'Your photo size is more than @maxSize KB'); // out:Your photo size is more than 1024 KB
+$image->allowExtensions(['image/jpeg'],'The file is incorrect');
+
+$image->save();
+
+if($image->status() == false){
+  echo $image->getFirstError();
+}
+else{
+  echo 'Successful';
+}
+
+
 ```
