@@ -205,13 +205,15 @@ else{
 
 You can upload several different files as arrays
 
+To do this, we use the **get()** method
+
 ```php
 $files = new Upload('files');
 $files->allowExtensions(['png','jpg','zip','rar']);
 
 $path = public_path('files');
 
-foreach( $files as $file){
+foreach( $files->get() as $file){
    $status = $file->path($path)->hashName()->save();
 
    if (! $status) {
@@ -221,4 +223,5 @@ foreach( $files as $file){
 ```
 
 * getClientOriginalName()
+
 Gives the original file name
