@@ -12,25 +12,12 @@ class uploadController{
 
  function getFile(){
 
+
    $file = new Upload('file');
 
-   if($file->exsist()){
+   $save_path = storage_path('files');
 
-      // save file in to the storage directory
-      $file->toStorage()->save();
-
-      if($file->status()==true){
-          // Upload Is Done :)
-	  return['upload'=>true,'name'=>$file->getFileName()];
-       }
-       else{
-          // Upload Is Failed :(
-	  $errors=$file->getErrors();
-	  return['upload'=>false,'errors'=>$errors];
-	}
-
-
-   }
+   $file->path( $save_path )->save();
 
   }
 
@@ -49,24 +36,6 @@ if($file->exsist()){
 }
 ```
 
-***
-
-* toStorage(path[optional])
-
-> Save the file in the storage path
-
-```php
-$file->toStorage('profile/image')->save(); 
-// save in prj/app/storage/app/profile/image/user.png
-
-// or
-
-$file->toStorage()->save(); 
-// save in prj/app/storage/app/user.png
-
-```
-
-***
 
 
 * path(yourPath)
@@ -79,14 +48,14 @@ $file->path(__DIR__.'/')->save();
 
 ***
 
-* rename(new_name)
+* name(new_name)
 
 > Rename the file
 
 ```php
 $file
-->toStorage()
-->rename('NewFileName')
+->path($path)
+->name('NewFileName')
 ->save();
 
 // prj/app/storage/app/NewFileName.png
@@ -95,16 +64,15 @@ $file
 
 ***
 
-* randomName()
-> Create a random name for the file
+* hashName()
+> Names the file based on its hash (md5)
 
 ```php
-$file
-->toStorage()
-->randomName()
+..
+->hashName()
 ->save();
 
-// prj/app/storage/app/f_17272_91363_1597048371.jpg
+// prj/app/storage/app/jsike45o24cdi3o9edkddstsse.jpg
 ```
 ***
 
@@ -124,66 +92,57 @@ If the file is uploaded correctly return true else return false
 
 ***
 
-* getFileName()
+* name()
 > Get the name of the uploaded file
 
 ```php
-echo $file->getFileName();
+echo $file->name();
 
 // output : user.png
 ```
 
 ***
 
-* getPath()
+* path()
 > Get saved file path
 
 ```php
-echo $file->getPath();
+echo $file->path();
 
 // output : prj/app/storage/app/
 ```
 
-***
 
-* getFullPath()
-> Get saved file path and file name
-
-```php
-echo $file->getFullPath();
-
-// output : prj/app/storage/app/user.png
-```
 
 ***
 
-* getSize()
+* size()
 > Get file size
 
 ```php
-echo $file->getSize();
+echo $file->size();
 
 // output : 5320342 
 ```
 
 ***
 
-* getType()
+* type()
 > Get file type
 
 ```php
-echo $file->getType();
+echo $file->type();
 
 // output : image/jpeg
 ```
 
 ***
 
-* getExt()
+* extension()
 > Get file extension
 
 ```php
-echo $file->getExt();
+echo $file->extension();
 
 // output : jpg
 ```
@@ -197,5 +156,5 @@ echo $file->getExt();
 $file
 ->toStorage()
 ->maxSize(1024) // 1 MB
-->save();g
+->save();
 ```
