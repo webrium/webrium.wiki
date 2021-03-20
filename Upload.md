@@ -153,8 +153,7 @@ echo $file->extension();
 > Limit the size of incoming files
 
 ```php
-$file
-->toStorage()
-->maxSize(1024) // 1 MB
+...
+->maxSize(1024) // 1 MB = 1024 KB
 ->save();
 ```
