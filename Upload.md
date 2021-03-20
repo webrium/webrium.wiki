@@ -182,7 +182,7 @@ Upload limit by file type
 You can write warning custom messages
 like this
 
-```
+```php
 $image = new Upload('image');
 
 $path = public_path('images');
@@ -199,6 +199,26 @@ if($image->status() == false){
 else{
   echo 'Successful';
 }
-
-
 ```
+
+*** 
+
+You can upload several different files as arrays
+
+```php
+$files = new Upload('files');
+$files->allowExtensions(['png','jpg','zip','rar']);
+
+$path = public_path('files');
+
+foreach( $files as $file){
+   $status = $file->path($path)->hashName()->save();
+
+   if (! $status) {
+      echo "error : ".$file->getClientOriginalName()." message : ".$file->getFirstError()."<br>";
+    }
+}
+```
+
+* getClientOriginalName()
+Gives the original file name
