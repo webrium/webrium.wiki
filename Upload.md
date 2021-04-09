@@ -174,7 +174,7 @@ Upload limit by file extension
 Upload limit by file type
 
 ```php
-->allowExtensions(['image/jpeg'])
+->allowTypes(['image/jpeg'])
 ->save();
 ```
 
@@ -189,7 +189,7 @@ $path = public_path('images');
 $image->path($path);
 
 $image->maxSize(1024,'Your photo size is more than @maxSize KB'); // out:Your photo size is more than 1024 KB
-$image->allowExtensions(['image/jpeg'],'The file is incorrect');
+$image->allowTypes(['image/jpeg'],'The file is incorrect');
 
 $image->save();
 
