@@ -6,9 +6,9 @@ Instead of defining all of your request handling logic as Closures in route file
 
 ```php
 <?php
-namespace app\controllers;
+namespace App\Controllers;
 
-class indexController
+class IndexController
 {
 
   public function helloWorld()
@@ -25,38 +25,28 @@ You can define a route to this controller action like so:
 Route::get('hello', 'indexController->helloWorld');
 ```
 
-Now, when a request matches the specified route URI, the helloWorld method on the indexController class will be executed.
+Now, when a request matches the specified route URI, the `helloWorld` method on the `indexController` class will be executed.
 
 ### Action Controllers
 
 ```php
 <?php
-namespace app\controllers;
+namespace App\Controllers;
+
+use App\Models\User;
 
 class UserController
 {
 
-  // First run
-  function __construct() {
-   // ..
-  }
 
-  // The second runs
-  function __init() {
-    // ..
-  }
-
-  // The third runs
-  // Your Function
   public function show()
   {
+    $user_id = input('user_id');
+    $user = User::find($user_id);
+
     // ..
   }
 
- // It runs at the end
- function __end() {
-    // ..
-  }
 
 }
 ```
